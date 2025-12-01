@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EcoPuntos Perú — Reciclar y ganar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container header-grid">
+      <div class="brand">
+        <h1>EcoPuntos Perú</h1>
+        <p class="subtitle">Recicla, registra y gana recompensas</p>
+      </div>
+      <nav class="socials">
+      
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>¿Qué es EcoPuntos?</h2>
+      <p>EcoPuntos es una red de <strong>tachos inteligentes</strong> y una app que te permite <strong>registrar tu reciclaje</strong>, acumular puntos y canjearlos por promociones en Yape/Plin, Cineplanet, Uber y Delosi.</p>
+      <div class="hero-cards">
+        <div class="card">
+          <svg class="icon-svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#8a2d2d"/></svg>
+          <h3>Tachos inteligentes</h3>
+          <p>Tachos con QR y sensor que verifican el depósito real.</p>
+        </div>
+        <div class="card">
+          <svg class="icon-svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#b06a00"/></svg>
+          <h3>App con mapa</h3>
+          <p>Localiza tachos, registra reciclaje y revisa tu saldo de puntos.</p>
+        </div>
+        <div class="card">
+          <svg class="icon-svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#556b2f"/></svg>
+          <h3>Recompensas</h3>
+          <p>Canjea descuentos y promos en plataformas populares.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mvp">
+      <h2>MVP – Protótipo funcional</h2>
+      <div class="mvp-grid">
+        <div class="mvp-left">
+          <h3>Mapa de puntos</h3>
+          <div id="map" class="map-placeholder">
+            <img 
+  src="img/mapaperu.jpg" 
+  alt="Mapa del Perú"
+  class="real-map"
+/>
+
+<p class="map-instruction">🔍 Busca zonas cercanas de reciclaje</p>
+            <div class="map-pins">
+              <button class="pin" data-id="t1">Tacho 1<br><span>200 m</span></button>
+              <button class="pin" data-id="t2">Tacho 2<br><span>350 m</span></button>
+              <button class="pin" data-id="t3">Tacho 3<br><span>420 m</span></button>
+            </div>
+          </div>
+          <p class="hint">Selecciona un tacho para ver detalles y registrarlo.</p>
+        </div>
+
+        <div class="mvp-right">
+          <h3>Registrar reciclaje</h3>
+          <div class="tacho-card" id="tachoCard">
+            <div class="tacho-svg">
+              <!-- SVG placeholder for tacho with QR -->
+              <svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">
+                <rect x="8" y="8" rx="12" ry="12" width="104" height="104" fill="#b06a00" />
+                <rect x="36" y="28" width="48" height="48" fill="#fff" />
+                <text x="60" y="60" font-size="8" text-anchor="middle" fill="#000">QR</text>
+                <circle cx="84" cy="88" r="8" fill="#556b2f"></circle>
+              </svg>
+            </div>
+            <div class="tacho-info">
+              <h4 id="tachoTitle">Tacho 1</h4>
+              <p id="tachoStatus">Estado: Disponible</p>
+              <button id="scanBtn" class="btn primary">Escanear QR y registrar</button>
+              <p class="small">El tacho verificará que el depósito sea real mediante sensor.</p>
+              <input id="photoInput" type="file" accept="image/*" style="display:none">
+              <button id="evidenceBtn" class="btn">Adjuntar foto de evidencia</button>
+              <p id="evidenceMsg" class="small muted"></p>
+            </div>
+          </div>
+
+          <div class="points-panel">
+            <h4>Mi saldo</h4>
+            <div id="points" class="points">0 pts</div>
+            <h5>Recompensas piloto</h5>
+            <ul class="rewards">
+              <li>⭐ Descuento Yape/Plin — 50 pts</li>
+              <li>⭐ Promo Cineplanet — 120 pts</li>
+              <li>⭐ Bono Uber — 200 pts</li>
+            </ul>
+            <button id="claimBtn" class="btn secondary">Canjear recompensa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <style>
+.real-map {
+  width: 100%;
+  border-radius: 10px;
+  border: 3px solid #b06a00;
+  margin-bottom: 10px;
+}
+
+.map-instruction {
+  font-size: 0.9rem;
+  color: #333;
+  text-align: center;
+}
+
+.footer {
+  background: #8a2d2d;
+  padding: 30px 0;
+  text-align: center;
+  color: #fff;
+  margin-top: 60px;
+}
+
+.footer h3 {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-icons img {
+  width: 36px;
+  height: 36px;
+  filter: brightness(1);
+  transition: 0.2s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.15);
+}
+</style>
+
+
+    <section class="evidence">
+      <h2>Evidencia y seguridad</h2>
+      <p>El sistema combina <strong>escaneo QR</strong> con un <strong>sensor de peso/infrarrojo</strong> en el tacho para confirmar que el material fue depositado. Después del registro, la app muestra el mensaje: <em>“Reciclaje registrado correctamente”</em>.</p>
+      <div class="evidence-demo">
+        <div class="e-box">
+          <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#8a2d2d"/></svg>
+          <p>Sensor de verificación</p>
+        </div>
+        <div class="e-box">
+          <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#b06a00"/></svg>
+          <p>Registro QR</p>
+        </div>
+        <div class="e-box">
+          <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#556b2f"/></svg>
+          <p>Confirmación en app</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>¿Listo para empezar?</h2>
+      <p>Regístrate y prueba nuestro prototipo. ¡Suma puntos desde hoy!</p>
+      <div class="cta-actions">
+        <button class="btn primary" id="startBtn">Crear cuenta</button>
+        <button class="btn secondary" id="demoBtn">Ver demo</button>
+      </div>
+    </section>
+
+  </main>
+  <div class="imagenes-extra" style="text-align:center; margin-top:30px;">
+    <img src="img/imagenlogo.jpg" alt="Imagen 1" style="width:260px; margin:10px;">
+    <img src="img/imagenapp.jpg" alt="Imagen 2" style="width:260px; margin:10px;">
+</div>
+
+  <!-- ÍCONOS DE REDES SOCIALES -->
+  <footer class="footer">
+    <h3>Síguenos</h3>
+    <div class="social-icons">
+      <a href="#" class="social">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+      </a>
+      <a href="#" class="social">
+        <img src="https://cdn-icons-png.flaticon.com/512/1409/1409946.png" alt="Instagram">
+      </a>
+      <a href="#" class="social">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter">
+      </a>
+      <a href="#" class="social">
+        <img src="https://cdn-icons-png.flaticon.com/512/2504/2504923.png" alt="TikTok">
+      </a>
+    </div>
+  </footer>
+<
+
+
+  <template id="toastTpl"><div class="toast"></div></template>
+  <script src="app.js"></script>
+</body>
+</html>
